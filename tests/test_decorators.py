@@ -1,10 +1,10 @@
 import logging
 import pytest
-from statscli.decorators import count_calls, log_calls, measure_time, retry
+from notescli.decorators import count_calls, log_calls, measure_time, retry
 
 
 def test_log_calls_returns_result_and_logs(caplog):
-    caplog.set_level(logging.DEBUG, logger="statscli")
+    caplog.set_level(logging.DEBUG, logger="notescli")
 
     @log_calls
     def add(a, b):
@@ -26,18 +26,18 @@ def test_log_calls_preserves_metadata():
 
 def test_count_calls_increments_and_independent():
     @count_calls
-    def first():
+    def f1():
         return 1
 
     @count_calls
-    def second():
+    def f2():
         return 2
 
-    first()
-    first()
-    second()
-    assert first.call_count == 2
-    assert second.call_count == 1
+    f1()
+    f1()
+    f2()
+    assert f1.call_count == 2
+    assert f2.call_count == 1
 
 
 def test_retry_succeeds_after_failures():
@@ -55,7 +55,7 @@ def test_retry_succeeds_after_failures():
     assert attempts == 3
 
 
-def test_retry_raises_after_all_attempts():
+def test_retry_raises_after_all():
     @retry(times=2)
     def always_fail():
         raise RuntimeError("boom")
@@ -64,14 +64,14 @@ def test_retry_raises_after_all_attempts():
         always_fail()
 
 
-def test_measure_time_returns_result_and_preserves_metadata(caplog):
-    caplog.set_level(logging.DEBUG, logger="statscli")
+def test_measure_time_returns_result(caplog):
+    caplog.set_level(logging.DEBUG, logger="notescli")
 
     @measure_time
-    def slow_add(a, b):
-        """Медленное сложение."""
+    def slow(a, b):
+        """Slow."""
         return a + b
 
-    assert slow_add(4, 6) == 10
-    assert slow_add.__name__ == "slow_add"
-    assert "slow_add" in caplog.text
+    assert slow(1, 2) == 3
+    assert slow.__name__ == "slow"
+    assert "slow" in caplog.text

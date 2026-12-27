@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 def setup_logging(log_file: Path, verbose: bool = False) -> logging.Logger:
-    logger = logging.getLogger("statscli")
+    logger = logging.getLogger("notescli")
     logger.setLevel(logging.DEBUG)
 
     if logger.hasHandlers():

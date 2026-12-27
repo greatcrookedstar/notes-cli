@@ -1,22 +1,20 @@
-from statscli.factories import create_normalizer, create_outlier_filter, create_range_filter
-from statscli.pipeline import StatsPipeline
+from notescli.factories import create_date_filter, create_tag_filter
+from notescli.pipeline import NotesPipeline
 
 
-def test_stats_pipeline_process(sample_values):
-    pipe = StatsPipeline([create_range_filter(10, 20), create_normalizer("minmax")])
-    res = pipe.process(sample_values)
-    assert len(res) == 7
-    assert min(res) == 0.0 and max(res) == 1.0
+def test_pipeline_process(sample_notes):
+    pipe = NotesPipeline([create_tag_filter("работа"), create_date_filter("2026-11-01")])
+    res = pipe.process(sample_notes)
+    assert len(res) == 1
 
 
-def test_stats_pipeline_len_and_iter():
-    ops = [create_range_filter(10, 20), create_outlier_filter(10)]
-    pipe = StatsPipeline(ops)
+def test_pipeline_len_and_iter():
+    ops = [create_tag_filter("работа"), create_date_filter("2026-11-01")]
+    pipe = NotesPipeline(ops)
     assert len(pipe) == 2
     assert list(pipe) == ops
 
 
-def test_stats_pipeline_empty_returns_copy(clean_values):
-    pipe = StatsPipeline([])
-    res = pipe.process(clean_values)
-    assert res == clean_values and res is not clean_values
+def test_pipeline_empty_returns_copy(sample_notes):
+    res = NotesPipeline([]).process(sample_notes)
+    assert res == sample_notes and res is not sample_notes

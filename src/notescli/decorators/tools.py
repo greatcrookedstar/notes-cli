@@ -8,7 +8,7 @@ def log_calls(func: Callable) -> Callable:
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
         result = func(*args, **kwargs)
-        logging.getLogger("statscli").debug(
+        logging.getLogger("notescli").debug(
             f"[LOG] {func.__name__}(args={args}, kwargs={kwargs}) -> {result}"
         )
         return result
@@ -34,7 +34,7 @@ def retry(times: int = 3) -> Callable:
                     return func(*args, **kwargs)
                 except Exception as exc:
                     last = exc
-                    logging.getLogger("statscli").warning(
+                    logging.getLogger("notescli").warning(
                         f"[RETRY] {func.__name__}: {i + 1}/{times} — {exc}"
                     )
             raise last
@@ -48,7 +48,7 @@ def measure_time(func: Callable) -> Callable:
         start = time.perf_counter()
         result = func(*args, **kwargs)
         elapsed = time.perf_counter() - start
-        logging.getLogger("statscli").debug(
+        logging.getLogger("notescli").debug(
             f"[TIME] {func.__name__}: {elapsed:.6f} сек"
         )
         return result

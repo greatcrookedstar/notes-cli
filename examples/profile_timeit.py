@@ -1,20 +1,19 @@
 import sys
-import time
 import timeit
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from statscli.analyzers import compute_statistics
-from statscli.factories import (
-    create_normalizer,
-    create_outlier_filter,
-    create_range_filter,
-)
-from statscli.pipeline import StatsPipeline
+from notescli.analyzers import NoteBook
+from notescli.factories import create_date_filter, create_keyword_search, create_tag_filter
+from notescli.pipeline import NotesPipeline
 
-VALUES = [12.5, 15.3, 14.8, 100.0, 13.9, 14.2, 15.1, 13.5]
+NOTES = [
+    {"title": "Идеи для проекта", "content": "Сделать CLI", "tags": ["работа", "python"], "created_at": "2026-10-15"},
+    {"title": "Список книг", "content": "Чистый код", "tags": ["учёба", "книги"], "created_at": "2026-11-01"},
+    {"title": "Рецепт", "content": "Паста карбонара", "tags": ["дом", "кулинария"], "created_at": "2026-11-20"},
+]
 N = 10_000
 
 
@@ -25,9 +24,10 @@ def bench(label, func):
 
 if __name__ == "__main__":
     print(f"timeit: {N} вызовов")
-    bench("range_filter(10,20)", lambda: create_range_filter(10, 20)(VALUES))
-    bench("outlier_filter(20)", lambda: create_outlier_filter(20)(VALUES))
-    bench("normalizer(minmax)", lambda: create_normalizer("minmax")(VALUES))
-    bench("compute_statistics", lambda: compute_statistics(VALUES))
-    pipe = StatsPipeline([create_range_filter(10, 20), create_normalizer("minmax")])
-    bench("StatsPipeline.process", lambda: pipe.process(VALUES))
+    bench("tag_filter('работа')", lambda: create_tag_filter("работа")(NOTES))
+    bench("date_filter('2026-11-01')", lambda: create_date_filter("2026-11-01")(NOTES))
+    bench("keyword_search('код')", lambda: create_keyword_search("код")(NOTES))
+    pipe = NotesPipeline([create_tag_filter("работа")])
+    bench("NotesPipeline.process", lambda: pipe.process(NOTES))
+    book = NoteBook(NOTES)
+    bench("NoteBook.find_duplicates", lambda: book.find_duplicates())

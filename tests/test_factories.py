@@ -1,92 +1,67 @@
 import pytest
-from statscli.factories import (
-    create_normalizer,
-    create_outlier_filter,
+from notescli.factories import (
+    create_date_filter,
+    create_keyword_search,
     create_pipeline,
-    create_range_filter,
+    create_tag_filter,
 )
 
 
-def test_range_filter_keeps_values_in_range(clean_values):
-    assert create_range_filter(10, 15)(clean_values) == [12.5, 14.8, 13.9, 14.2, 13.5]
+def test_tag_filter_leaves_matching(sample_notes):
+    res = create_tag_filter("работа")(sample_notes)
+    assert len(res) == 2
 
 
-def test_range_filter_empty_input(empty_values):
-    assert create_range_filter(10, 20)(empty_values) == []
+def test_tag_filter_case_insensitive(sample_notes):
+    res = create_tag_filter("РАБОТА")(sample_notes)
+    assert len(res) == 2
 
 
-def test_range_filter_boundary_inclusive(clean_values):
-    assert len(create_range_filter(12.5, 15.3)(clean_values)) == 7
+def test_tag_filter_empty(empty_notes):
+    assert create_tag_filter("работа")(empty_notes) == []
 
 
-def test_range_filter_invalid_bounds_raises():
-    with pytest.raises(ValueError):
-        create_range_filter(20, 10)
+def test_date_filter_leaves_after(sample_notes):
+    res = create_date_filter("2026-11-01")(sample_notes)
+    assert len(res) == 3
+
+
+def test_date_filter_empty(empty_notes):
+    assert create_date_filter("2026-01-01")(empty_notes) == []
+
+
+def test_keyword_search_title_and_content(sample_notes):
+    res = create_keyword_search("проект")(sample_notes)
+    assert len(res) == 2
+
+
+def test_keyword_search_none(sample_notes):
+    assert create_keyword_search("космос")(sample_notes) == []
 
 
 @pytest.mark.parametrize(
-    "min_v, max_v, expected",
+    "tag, expected",
     [
-        (10, 15, [12.5, 14.8, 13.9, 14.2, 13.5]),
-        (14, 20, [15.3, 14.8, 14.2, 15.1]),
-        (None, 14, [12.5, 13.9, 13.5]),
-        (15, None, [15.3, 15.1]),
+        ("работа", 2),
+        ("учёба", 1),
+        ("дом", 1),
+        ("нет_тега", 0),
     ],
 )
-def test_range_filter_parametrized(clean_values, min_v, max_v, expected):
-    assert create_range_filter(min_v, max_v)(clean_values) == expected
+def test_tag_filter_parametrized(sample_notes, tag, expected):
+    assert len(create_tag_filter(tag)(sample_notes)) == expected
 
 
-def test_outlier_filter_removes_outlier(sample_values):
-    res = create_outlier_filter(20)(sample_values)
-    assert 100.0 not in res
-    assert len(res) == 7
+def test_pipeline_applies_in_order(sample_notes):
+    pipe = create_pipeline([
+        create_tag_filter("работа"),
+        create_date_filter("2026-11-01"),
+    ])
+    res = pipe(sample_notes)
+    assert len(res) == 1
+    assert res[0]["created_at"] == "2026-11-25"
 
 
-def test_outlier_filter_empty(empty_values):
-    assert create_outlier_filter(10)(empty_values) == []
-
-
-def test_outlier_filter_invalid_threshold_raises():
-    with pytest.raises(ValueError):
-        create_outlier_filter(0)
-
-
-def test_normalizer_minmax(clean_values):
-    res = create_normalizer("minmax")(clean_values)
-    assert min(res) == 0.0 and max(res) == 1.0
-
-
-def test_normalizer_zscore(clean_values):
-    res = create_normalizer("zscore")(clean_values)
-    assert abs(sum(res) / len(res)) < 1e-9
-
-
-def test_normalizer_constant_values_no_zero_division():
-    vals = [5.0, 5.0, 5.0]
-    assert create_normalizer("minmax")(vals) == [0.0, 0.0, 0.0]
-    assert create_normalizer("zscore")(vals) == [0.0, 0.0, 0.0]
-
-
-def test_normalizer_invalid_method_raises():
-    with pytest.raises(ValueError):
-        create_normalizer("median")
-
-
-def test_pipeline_applies_transforms_in_order(clean_values):
-    pipe = create_pipeline([create_range_filter(10, 15), create_normalizer("minmax")])
-    res = pipe(clean_values)
-    assert len(res) == 5
-    assert min(res) == 0.0 and max(res) == 1.0
-
-
-def test_pipeline_without_transforms_returns_copy(clean_values):
-    res = create_pipeline([])(clean_values)
-    assert res == clean_values and res is not clean_values
-
-
-def test_factories_are_independent(clean_values):
-    f1 = create_range_filter(10, 15)
-    f2 = create_range_filter(14, 20)
-    assert f1(clean_values) != f2(clean_values)
-    assert clean_values == [12.5, 15.3, 14.8, 13.9, 14.2, 15.1, 13.5]
+def test_pipeline_empty_returns_copy(sample_notes):
+    res = create_pipeline([])(sample_notes)
+    assert res == sample_notes and res is not sample_notes

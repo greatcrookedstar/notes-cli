@@ -7,17 +7,18 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
 @pytest.fixture
-def sample_values():
-    return [12.5, 15.3, 14.8, 100.0, 13.9, 14.2, 15.1, 13.5]
+def sample_notes():
+    return [
+        {"title": "Идеи для проекта", "content": "Сделать CLI", "tags": ["работа", "python"], "created_at": "2026-10-15"},
+        {"title": "Список книг", "content": "Чистый код", "tags": ["учёба", "книги"], "created_at": "2026-11-01"},
+        {"title": "Рецепт", "content": "Паста карбонара", "tags": ["дом", "кулинария"], "created_at": "2026-11-20"},
+        {"title": "Идеи для проекта", "content": "Дубликат", "tags": ["работа"], "created_at": "2026-11-25"},
+    ]
 
 @pytest.fixture
-def clean_values():
-    return [12.5, 15.3, 14.8, 13.9, 14.2, 15.1, 13.5]
-
-@pytest.fixture
-def empty_values():
+def empty_notes():
     return []
 
 @pytest.fixture
-def single_value():
-    return [42.0]
+def single_note():
+    return [{"title": "Одна заметка", "content": "текст", "tags": ["разное"], "created_at": "2026-12-01"}]

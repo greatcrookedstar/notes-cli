@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="3e547cec-bc3a-435b-9727-957690b64810" name="Changes" comment="feat: добавлено stats-cli project с factories, CLI, logging, tests и profiling">
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/notes.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/notescli/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/notescli/analyzers/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/notescli/analyzers/notebook.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/notescli/factories/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/notescli/factories/transforms.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/notescli/pipeline/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/notescli/pipeline/processor.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/test_main_and_logger.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/REPORT.md" beforeDir="false" afterPath="$PROJECT_DIR$/REPORT.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/conftest.py" beforeDir="false" afterPath="$PROJECT_DIR$/conftest.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/values.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/values.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/examples/profile_timeit.py" beforeDir="false" afterPath="$PROJECT_DIR$/examples/profile_timeit.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/statscli/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/statscli/analyzers/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/statscli/analyzers/dataset.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/statscli/decorators/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/notescli/decorators/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/statscli/decorators/tools.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/notescli/decorators/tools.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/statscli/factories/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/statscli/factories/transforms.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/statscli/logger.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/notescli/logger.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/statscli/pipeline/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/statscli/pipeline/processor.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_analyzers.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_analyzers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_decorators.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_decorators.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_edge_cases.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_edge_cases.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_factories.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_factories.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_pipeline.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_pipeline.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;greatcrookedstar&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/greatcrookedstar/stats-cli",
+    "accountId": "3b9fdaa5-9242-449f-b968-931aaa1f77f0"
+  }
+}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0000000000880271" />
+      <entry key="M10" value="1.0000504321629353" />
+      <entry key="M15" value="1.0045484959909419" />
+      <entry key="M30" value="1.5124682604455952" />
+      <entry key="H1" value="8.459258130840727" />
+      <entry key="H2" value="34.873625023298196" />
+      <entry key="H4" value="77.22954909688018" />
+      <entry key="D1" value="155.1515101013018" />
+      <entry key="W1" value="175.36898323552956" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="2.5717933535232827E-113" />
+      <entry key="S60" value="5.0715120995285755E-57" />
+      <entry key="M2" value="7.168930627398603E-29" />
+      <entry key="M5" value="6.2516870005452145E-12" />
+      <entry key="M10" value="3.209156770912743E-6" />
+      <entry key="M15" value="2.672468984138535E-4" />
+      <entry key="M30" value="0.023138015149084833" />
+      <entry key="H1" value="0.2385674129983682" />
+      <entry key="H2" value="0.8787152966587946" />
+      <entry key="H4" value="1.8151286581370418" />
+      <entry key="D1" value="3.4897223057378848" />
+      <entry key="W1" value="3.9223059708525874" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.06515411005257009" />
+      <entry key="MS500" value="0.5791464030973216" />
+      <entry key="S2" value="0.8723627057707586" />
+      <entry key="S5" value="0.9468448827110206" />
+      <entry key="S10" value="0.9730595473613218" />
+      <entry key="S30" value="0.9909379769166484" />
+      <entry key="S60" value="0.9954586766494371" />
+      <entry key="M2" value="0.9977267545021719" />
+      <entry key="M5" value="0.9990900810247384" />
+      <entry key="M10" value="0.9995985622619306" />
+      <entry key="M15" value="1.0045114135933275" />
+      <entry key="M30" value="1.5354103670178705" />
+      <entry key="H1" value="8.697497272578854" />
+      <entry key="H2" value="35.75180487752786" />
+      <entry key="H4" value="79.0441286614628" />
+      <entry key="D1" value="158.64105577657674" />
+      <entry key="W1" value="179.29126081787098" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3O2wYjexgbGbNriOD3OhG1hD0DH" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "master",
+    "last_opened_file_path": "C:/Users/xenia/PycharmProjects/notecli",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\xenia\PycharmProjects\stats-cli\src\statscli" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-bd0420dd69d0-f23a76ab2c22-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.8311.194" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="3e547cec-bc3a-435b-9727-957690b64810" name="Changes" comment="" />
+      <created>1798355020266</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1798355020266</updated>
+    </task>
+    <task id="LOCAL-00001" summary="feat: добавлено stats-cli project с factories, CLI, logging, tests и profiling">
+      <option name="closed" value="true" />
+      <created>1798361066229</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1798361066230</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="feat: добавлено stats-cli project с factories, CLI, logging, tests и profiling" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: добавлено stats-cli project с factories, CLI, logging, tests и profiling" />
+  </component>
+</project>
